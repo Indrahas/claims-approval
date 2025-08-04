@@ -1,0 +1,36 @@
+
+version: "3.9"
+services:
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/expenso
+      - DJANGO_SECRET=devsecret
+      - CORS_ORIGINS=http://localhost:5173
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      - VITE_API_BASE=http://localhost:8000/api
+    ports:
+      - "5173:5173"
+    command: ["npm","run","dev","--","--host"]
+
+volumes:
+  mongo_data:
