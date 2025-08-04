@@ -37,11 +37,6 @@ docker compose exec backend python manage.py shell < backend/expenses/seed.py
 Frontend at http://localhost:5173  
 API at http://localhost:8000/api
 
-## Resume-ready talking points
-- Built an **expense approvals platform** (Django + MongoDB) with a stateful workflow and policy checks; delivered a React UI for submission, approvals, and reimbursements.
-- Implemented **JWT auth**, role-based access, and server-side validation; exposed REST endpoints with pagination and search.
-- Added an audit trail and comments; enabled receipt uploads via URL (S3-ready stubs).
-
 ## Project Structure
 ```
 backend/
